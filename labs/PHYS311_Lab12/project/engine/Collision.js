@@ -72,7 +72,7 @@ export function overlapping(a, b) {
 
 // Impulse-based resolution of a disc-disc contact.
 // Returns true if an impulse was actually applied.
-export function resolveContact(a, b, restitution = null, friction = 0) {
+export function resolveContact(a, b, restitution = null, friction = 0, ledger = null) {
   const d = b.pos.sub(a.pos);
   const dist = d.len();
   const R = a.radius + b.radius;
@@ -104,6 +104,7 @@ export function resolveContact(a, b, restitution = null, friction = 0) {
   const jt = kt > 0 ? Math.max(-friction * jImp, Math.min(friction * jImp, -vt / kt)) : 0;
   if (!a.fixed) { a.vel.addInPlace(t.scale(-jt * a.invMass)); a.omega -= a.radius * jt * a.invI; }
   if (!b.fixed) { b.vel.addInPlace(t.scale( jt * b.invMass)); b.omega -= b.radius * jt * b.invI; }
+  if (ledger) { ledger.normalLoss += 0.5*(1-e*e)*vn*vn/invSum; ledger.frictionLoss += -(jt*vt+0.5*kt*jt*jt); }
   positionalCorrection(a, b, n, R - dist);
   return true;
 }
