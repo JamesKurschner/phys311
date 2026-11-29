@@ -14,6 +14,7 @@ export class World {
   constructor({ integrator = new EulerCromer(), broadPhase = 'brute' } = {}) {
     this.bodies = [];
     this.friction = 0;
+    this.ledger = {normalLoss:0, frictionLoss:0, wallLoss:0, dragLoss:0};
     this.contactsThisStep = 0;
     this.forces = [];
     this.bounds = null;
@@ -46,8 +47,10 @@ export class World {
     const t0 = (typeof performance !== 'undefined') ? performance.now() : Date.now();
 
     this.contactsThisStep = 0;
-    this.integrator.step(this, dt);          // 1. move
-    if (this.bounds) this.bounds.apply(this.bodies);   // 2. boundaries
+    const power=()=>this.forces.filter(f=>f.constructor.name==='QuadraticDrag').reduce((sum,f)=>sum+this.bodies.reduce((s,b)=>s+(b.fixed?0:f.b*b.vel.len()**3),0),0);
+    const p0=power(); this.integrator.step(this,dt);
+    this.ledger.dragLoss+=0.5*dt*(p0+power());
+    if(this.bounds){const k=this.kineticEnergy();this.bounds.apply(this.bodies);this.ledger.wallLoss+=k-this.kineticEnergy();}
     this.resolveCollisions();                 // 3. contacts
 
     this.t += dt;
@@ -70,7 +73,7 @@ export class World {
     }
     this.stats.pairs = pairs.length;
     for (const [a, b] of pairs) {
-      if (resolveContact(a, b, null, this.friction)) { this.collisionCount++; this.contactsThisStep++; }
+      if (resolveContact(a, b, null, this.friction, this.ledger)) { this.collisionCount++; this.contactsThisStep++; }
     }
   }
 
