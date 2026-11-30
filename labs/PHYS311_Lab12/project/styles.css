@@ -39,3 +39,5 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:14px}
 code{background:#0f141d;padding:1px 5px;border-radius:4px;color:var(--ut)}
 
 #sim{touch-action:none;width:100%;height:auto;display:block} button,select,input{max-width:100%} .panel{margin-bottom:14px}.help{font-size:13px;line-height:1.55} .readout{font-family:monospace;color:#ffb15b} .stage{min-width:0}@media(max-width:750px){.wrap{display:block}.stage{margin-bottom:16px}}
+
+header a{color:#ffbd78}header p,label,.help,.note,footer{color:#c4ccd7} #ledger{overflow-wrap:anywhere;font:14px/1.6 monospace} #quickStatus{font-size:13px;border-left:3px solid #ff8200;margin-bottom:8px} :focus-visible{outline:3px solid white;outline-offset:3px} .stage,.wrap>div{min-width:0} .wrap{grid-template-columns:minmax(0,1fr) 300px} input[type=range]{width:100%} .tests:not(:empty){display:block} @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}} @media(max-width:480px){.wrap{padding:8px}.stage{padding:6px}.row{flex-wrap:wrap}button{min-height:44px}label{font-size:13px}}
