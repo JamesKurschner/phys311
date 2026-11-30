@@ -101,12 +101,19 @@ export class Renderer {
     ctx.fill();
     // orientation spoke, so rotation is visible
     if (r > 4) {
-      ctx.strokeStyle = 'rgba(0,0,0,0.55)';
+      ctx.strokeStyle = '#10141c';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(s.x, s.y);
       ctx.lineTo(s.x + r * Math.cos(b.theta), s.y - r * Math.sin(b.theta));
       ctx.stroke();
+      if (Math.abs(b.omega)>0.01) {
+        const label=(b.omega>0?'+':'')+b.omega.toFixed(1)+' rad/s';
+        const dpr=this.canvas.width/Math.max(1,this.canvas.clientWidth);
+        ctx.save();ctx.font=(11*dpr)+'px sans-serif';ctx.textAlign='center';
+        ctx.lineWidth=3*dpr;ctx.strokeStyle='#10141c';ctx.strokeText(label,s.x,s.y-r-3*dpr);
+        ctx.fillStyle='#fff';ctx.fillText(label,s.x,s.y-r-3*dpr);ctx.restore();
+      }
     }
   }
 
