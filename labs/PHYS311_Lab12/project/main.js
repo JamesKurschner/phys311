@@ -18,7 +18,7 @@ const input=setupInput(canvas,camera,{world:()=>world,mode:()=>$('mode').value,l
  if(!world)return;const vx=Math.max(-20,Math.min(20,(start.x-end.x)*2));const vy=Math.max(-20,Math.min(20,(start.y-end.y)*2));
  world.add(new Body({pos:vec(start.x,start.y),vel:vec(vx,vy),mass:1,radius:.5,restitution:world.friction===0&&$('conservative').checked?1:parseFloat($('restitution').value),color:'#ffe184',name:'launched'}));
 }});
-function resize(){const r=canvas.parentElement.getBoundingClientRect();const w=Math.max(1,Math.floor(r.width));const dpr=Math.max(1,Math.min(3,window.devicePixelRatio||1));canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(w*.62*dpr);canvas.style.width=w+'px';canvas.style.height=Math.floor(w*.62)+'px';if(world)camera.fit(world.view.xmin,world.view.ymin,world.view.xmax,world.view.ymax);}
+function resize(){const parent=canvas.parentElement;const s=getComputedStyle(parent);const w=Math.max(1,Math.floor(parent.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)));const dpr=Math.max(1,Math.min(3,window.devicePixelRatio||1));canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(w*.62*dpr);canvas.style.width=w+'px';canvas.style.height=Math.floor(w*.62)+'px';if(world)camera.fit(world.view.xmin,world.view.ymin,world.view.xmax,world.view.ymax);}
 function parameters(){if(!world)return;
  const conservative=$('conservative').checked;
  world.friction=conservative?0:parseFloat($('friction').value);world.forces=world.forces.filter(f=>f!==input.springForce&&!f.lab10Force);const g=conservative?0:parseFloat($('gravity').value),d=conservative?0:parseFloat($('drag').value);if(g>0){const gravity=new UniformGravity(g);gravity.lab10Force=true;world.addForce(gravity);}if(d>0){const drag=new QuadraticDrag(d);drag.lab10Force=true;world.addForce(drag);}if(!conservative)world.addForce(input.springForce);
@@ -42,7 +42,7 @@ let frameCounter=0,lastFrameMs=null,fps=0;function frame(ms){
 setupUI({integrators:INTEGRATORS,scenes:SCENES,toggle,step:singleStep,reset,parameters,visuals,download,keyboardLaunch,setIntegrator:()=>{world.integrator=new INTEGRATORS[$('integrator').value]();},setBroadphase:()=>world.broadPhase=$('broadphase').value,tests:()=>{try{$('testOut').textContent=validate().text;}catch(e){$('testOut').textContent=String(e);}}});
 if(new URLSearchParams(window.location.search).get('debug')==='1')$('debugMode').checked=true;
 $('debugMode').onchange=()=>{$('debugPanel').querySelector('#hud').hidden=!$('debugMode').checked;};
-$('conservative').onchange=()=>{if($('conservative').checked)$('mode').value='launch';$('mode').querySelector('[value="grab"]').disabled=$('conservative').checked;reset();};
+$('conservative').onchange=()=>{if($('conservative').checked){$('scene').value='collisions';$('mode').value='launch';}$('mode').querySelector('[value="grab"]').disabled=$('conservative').checked;for(const id of ['gravity','drag','restitution','friction','scene'])$(id).disabled=$('conservative').checked;reset();};
 $('friction').oninput=()=>{$('frictionLabel').textContent=Number($('friction').value).toFixed(2);reset();};
 document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT','BUTTON','A'].includes(e.target.tagName))return;if(e.key.toLowerCase()==='d'){$('debugMode').checked=!$('debugMode').checked;$('debugMode').dispatchEvent(new Event('change'));}});
 window.addEventListener('resize',resize);reset();visuals();requestAnimationFrame(frame);
