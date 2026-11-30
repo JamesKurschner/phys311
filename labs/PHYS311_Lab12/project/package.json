@@ -1,1 +1,1 @@
-{"type":"module","scripts":{"test:week12":"node tests/week12_validation.mjs"}}
+{"type":"module","scripts":{"test:week12":"node tests/week12_validation.mjs","convergence":"node convergence.js"}}
