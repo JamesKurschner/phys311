@@ -11,7 +11,7 @@ An extension of Lab 10 with tangential collision impulses, spin, conservative te
 F=ma, I=½mR², E=½mv²+½Iω²+U. Normal impulse jn=−(1+e)vn/(1/mA+1/mB). Tangential impulse jt=clamp(−vt/kt,−μjn,+μjn), where kt=1/mA+1/mB+RA²/IA+RB²/IB. Spin changes by torque impulse divided by I. Quadratic drag F=−b|v|v. Walls transfer momentum to the environment. Default Euler-Cromer DT=1/240 s; Euler and Verlet selectable. SI units.
 
 ## Controls
-Space pause, period step, R reset, D debug, +/- playback speed. Pointer grab or slingshot. Keyboard launch: enter position and velocity and press Launch. Friction slider resets; conservative checkbox resets with μ=drag=gravity=0 and e=1, disables spring grabbing. Reset before controlled tests; launching injects energy. Orientation spokes show spin. The scale bar is 1 m.
+Space pause, period step, R reset, D debug, +/- playback speed. Pointer grab or slingshot. Keyboard launch: enter position and velocity and press Launch. Friction slider resets; conservative checkbox resets with μ=drag=gravity=0 and e=1, disables spring grabbing. Reset before controlled tests; launching injects energy. Orientation spokes show spin; signed angular velocity labels identify rate and direction (+ counterclockwise, − clockwise). The scale bar is 1 m.
 
 ## Validation
 | Test | Measured | Target |
@@ -25,7 +25,7 @@ Space pause, period step, R reset, D debug, +/- playback speed. Pointer grab or 
 | Drag ledger | .08792% | <1% |
 | Verlet convergence | Ratio approximately 4 | Second order |
 
-See [VALIDATION.md](VALIDATION.md). Actual results from headless JavaScript engine execution.
+See [VALIDATION.md](VALIDATION.md) and [raw numerical results](VALIDATION-RESULTS.json). Actual results from headless JavaScript engine execution.
 
 ## Limitations
 Overlap correction changes angular momentum, collision timing depends on timestep, and very fast discs can tunnel. No realistic rolling resistance, pockets, or cue deformation. Drag ledger is approximate; grabs and launches are external work. Real-phone and fresh browser checks remain pending.
