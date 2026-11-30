@@ -1,0 +1,351 @@
+{
+  "convergence": [
+    {
+      "integrator": "EulerCromer",
+      "reference": -0.15684316520632682,
+      "rows": [
+        {
+          "dt": "1/60",
+          "y": -0.16779216294620036,
+          "error": 0.01094899773987354,
+          "ratio": null
+        },
+        {
+          "dt": "1/120",
+          "y": -0.16162850489563732,
+          "error": 0.004785339689310497,
+          "ratio": 2.288029366929047
+        },
+        {
+          "dt": "1/240",
+          "y": -0.1590670155840612,
+          "error": 0.002223850377734371,
+          "ratio": 2.1518262816699645
+        },
+        {
+          "dt": "1/480",
+          "y": -0.15791326410165588,
+          "error": 0.0010700988953290524,
+          "ratio": 2.078172762761841
+        },
+        {
+          "dt": "1/960",
+          "y": -0.1573678147347457,
+          "error": 0.0005246495284188801,
+          "ratio": 2.0396452057318646
+        },
+        {
+          "dt": "1/7680",
+          "y": -0.15690764619413047,
+          "error": 0.00006448098780365008,
+          "ratio": null
+        }
+      ]
+    },
+    {
+      "integrator": "VelocityVerlet",
+      "reference": -0.15684316520632682,
+      "rows": [
+        {
+          "dt": "1/60",
+          "y": -0.15614598019318832,
+          "error": 0.0006971850131385071,
+          "ratio": null
+        },
+        {
+          "dt": "1/120",
+          "y": -0.15666978218491515,
+          "error": 0.00017338302141167716,
+          "ratio": 4.021068542133229
+        },
+        {
+          "dt": "1/240",
+          "y": -0.15679990561603593,
+          "error": 0.00004325959029088944,
+          "ratio": 4.007967256411857
+        },
+        {
+          "dt": "1/480",
+          "y": -0.15683238540473024,
+          "error": 0.000010779801596583205,
+          "ratio": 4.013022865337439
+        },
+        {
+          "dt": "1/960",
+          "y": -0.15684050216987178,
+          "error": 0.000002663036455047285,
+          "ratio": 4.047936173067446
+        },
+        {
+          "dt": "1/7680",
+          "y": -0.15684316520632682,
+          "error": 0,
+          "ratio": null
+        }
+      ]
+    }
+  ],
+  "long": {
+    "maxE": 5.40988480566918e-16,
+    "maxP": 4.301563564155646,
+    "maxL": 8.52762658190001,
+    "increase": 4.263256414560601e-14,
+    "steps": 14400,
+    "contacts": 297,
+    "finalE": 105.07325183937388,
+    "initialE": 105.07325183937391,
+    "ledger": {
+      "normalLoss": 0,
+      "frictionLoss": 0,
+      "wallLoss": 0,
+      "dragLoss": 0
+    },
+    "residual": 2.842170943040401e-14,
+    "finalDrift": -2.70494240283459e-16
+  },
+  "isolated": {
+    "maxE": 2.917660260627059e-16,
+    "maxP": 1.4703046793702257e-16,
+    "maxL": 0.04494442331219605,
+    "increase": 1.4210854715202004e-14,
+    "steps": 2880,
+    "contacts": 10,
+    "finalE": 48.70633811267605,
+    "initialE": 48.706338112676036,
+    "ledger": {
+      "normalLoss": 0,
+      "frictionLoss": 0,
+      "wallLoss": 0,
+      "dragLoss": 0
+    },
+    "residual": -1.4210854715202004e-14,
+    "finalDrift": 2.917660260627059e-16
+  },
+  "compare": [
+    {
+      "integrator": "Euler",
+      "maxE": 0.6022087984901117,
+      "maxP": 2.5946621453647856,
+      "maxL": 0.9717131054355407,
+      "increase": 0.16784305379494047,
+      "steps": 480,
+      "contacts": 0,
+      "finalE": 7.6441503918914115,
+      "initialE": 4.77100762341032,
+      "ledger": {
+        "normalLoss": 0,
+        "frictionLoss": 0,
+        "wallLoss": 0,
+        "dragLoss": 0
+      },
+      "residual": -2.8731427684810917,
+      "finalDrift": 0.6022087984901117
+    },
+    {
+      "integrator": "EulerCromer",
+      "maxE": 0.01620441992569994,
+      "maxP": 2.206228300660533,
+      "maxL": 0.8532016295764442,
+      "increase": 0.15770940518366672,
+      "steps": 480,
+      "contacts": 0,
+      "finalE": 4.751671895464744,
+      "initialE": 4.77100762341032,
+      "ledger": {
+        "normalLoss": 0,
+        "frictionLoss": 0,
+        "wallLoss": 0,
+        "dragLoss": 0
+      },
+      "residual": 0.019335727945575698,
+      "finalDrift": -0.004052755617220017
+    },
+    {
+      "integrator": "VelocityVerlet",
+      "maxE": 0.0002905075088682418,
+      "maxP": 2.205236650893307,
+      "maxL": 0.8533092581472281,
+      "increase": 0.1575901565582909,
+      "steps": 480,
+      "contacts": 0,
+      "finalE": 4.769959439260984,
+      "initialE": 4.77100762341032,
+      "ledger": {
+        "normalLoss": 0,
+        "frictionLoss": 0,
+        "wallLoss": 0,
+        "dragLoss": 0
+      },
+      "residual": 0.001048184149335718,
+      "finalDrift": -0.00021969869513360267
+    }
+  ],
+  "stress": [
+    {
+      "dt": "1/60",
+      "maxE": 7.251715312226022e-16,
+      "maxP": 2.136501388442144,
+      "maxL": 12.455052760245623,
+      "increase": 1.8189894035458565e-12,
+      "steps": 180,
+      "contacts": 289,
+      "finalE": 6270.89359285497,
+      "initialE": 6270.893592854966,
+      "ledger": {
+        "normalLoss": 0,
+        "frictionLoss": 0,
+        "wallLoss": 0,
+        "dragLoss": 0
+      },
+      "residual": -3.637978807091713e-12,
+      "finalDrift": 5.801372249780817e-16
+    },
+    {
+      "dt": "1/120",
+      "maxE": 7.251715312226022e-16,
+      "maxP": 1.5230693541038676,
+      "maxL": 14.02194560336051,
+      "increase": 1.8189894035458565e-12,
+      "steps": 360,
+      "contacts": 357,
+      "finalE": 6270.893592854968,
+      "initialE": 6270.893592854966,
+      "ledger": {
+        "normalLoss": 0,
+        "frictionLoss": 0,
+        "wallLoss": 0,
+        "dragLoss": 0
+      },
+      "residual": -1.8189894035458565e-12,
+      "finalDrift": 2.9006861248904085e-16
+    },
+    {
+      "dt": "1/240",
+      "maxE": 8.702058374671226e-16,
+      "maxP": 1.9690732309407277,
+      "maxL": 14.201205038628439,
+      "increase": 1.8189894035458565e-12,
+      "steps": 720,
+      "contacts": 388,
+      "finalE": 6270.893592854969,
+      "initialE": 6270.893592854966,
+      "ledger": {
+        "normalLoss": 0,
+        "frictionLoss": 0,
+        "wallLoss": 0,
+        "dragLoss": 0
+      },
+      "residual": -2.7284841053187847e-12,
+      "finalDrift": 4.351029187335613e-16
+    },
+    {
+      "dt": "1/480",
+      "maxE": 5.801372249780817e-16,
+      "maxP": 1.9065806580366829,
+      "maxL": 13.6219005651052,
+      "increase": 1.8189894035458565e-12,
+      "steps": 1440,
+      "contacts": 377,
+      "finalE": 6270.893592854965,
+      "initialE": 6270.893592854966,
+      "ledger": {
+        "normalLoss": 0,
+        "frictionLoss": 0,
+        "wallLoss": 0,
+        "dragLoss": 0
+      },
+      "residual": 9.094947017729282e-13,
+      "finalDrift": -1.4503430624452042e-16
+    }
+  ],
+  "reduction": {
+    "maxE": 0,
+    "maxP": 7.301571038962567e-17,
+    "maxL": 0.07095526254844173,
+    "increase": 0,
+    "steps": 24,
+    "contacts": 1,
+    "finalE": 0.42500000000000004,
+    "initialE": 0.42500000000000004,
+    "ledger": {
+      "normalLoss": 0,
+      "frictionLoss": 0,
+      "wallLoss": 0,
+      "dragLoss": 0
+    },
+    "residual": 0,
+    "finalDrift": 0
+  },
+  "analytic": {
+    "omegaA": -0.6666666666666666,
+    "omegaB": -0.6666666666666666,
+    "jn": 2,
+    "jt": 0.16666666666666666,
+    "pError": 0,
+    "energyBefore": 2.5,
+    "energyAfter": 2.4166666666666665,
+    "ledger": {
+      "normalLoss": 0,
+      "frictionLoss": 0.08333333333333333,
+      "wallLoss": 0,
+      "dragLoss": 0
+    },
+    "residual": 1.5265566588595902e-16
+  },
+  "random": {
+    "contacts": 100,
+    "pError": 0,
+    "positiveKE": 0,
+    "maxResidual": 2.220446049250313e-15
+  },
+  "ledger": {
+    "maxE": 0.9558326367854674,
+    "maxP": 2.9951302730109695,
+    "maxL": 3.859769548376222,
+    "increase": 0,
+    "steps": 4800,
+    "contacts": 48,
+    "finalE": 4.6408084781216905,
+    "initialE": 105.07325183937391,
+    "ledger": {
+      "normalLoss": 43.60552045982134,
+      "frictionLoss": 12.377633775430539,
+      "wallLoss": 44.449289126000366,
+      "dragLoss": 0
+    },
+    "residual": -1.4210854715202004e-14,
+    "finalDrift": -0.9558326367854674
+  },
+  "dragRun": {
+    "maxE": 0.5558060180835811,
+    "maxP": 0.33352120670165436,
+    "maxL": 0,
+    "increase": 0,
+    "steps": 480,
+    "contacts": 0,
+    "finalE": 5.552424773955236,
+    "initialE": 12.5,
+    "ledger": {
+      "normalLoss": 0,
+      "frictionLoss": 0,
+      "wallLoss": 0,
+      "dragLoss": 6.9414672377694595
+    },
+    "residual": 0.0061079882753043435,
+    "finalDrift": -0.5558060180835811
+  },
+  "perf": [
+    {
+      "n": 20,
+      "checks": 190
+    },
+    {
+      "n": 50,
+      "checks": 1225
+    },
+    {
+      "n": 250,
+      "checks": 31125
+    }
+  ]
+}
